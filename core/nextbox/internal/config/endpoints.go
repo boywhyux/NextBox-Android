@@ -7,7 +7,7 @@ package config
 // is built. A MASQUE client (sing-box 1.15) is an endpoint too.
 
 // endpointTypes are the node types that are endpoints.
-var endpointTypes = map[string]bool{"wireguard": true, "masque-client": true}
+var endpointTypes = map[string]bool{"wireguard": true, "masque-client": true, "openvpn-client": true}
 
 // withEndpoints moves the endpoint nodes from cfg's outbounds to its endpoints.
 func withEndpoints(cfg map[string]any) {
