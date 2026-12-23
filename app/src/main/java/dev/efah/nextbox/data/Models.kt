@@ -512,6 +512,7 @@ fun protocolName(type: String): String = when (type) {
     "trusttunnel" -> "TrustTunnel"
     "masque-client" -> "MASQUE"
     "wireguard" -> "WireGuard"
+    "openvpn-client" -> "OpenVPN"
     "socks" -> "SOCKS"
     "http" -> "HTTP"
     "chain" -> T("链式代理")
