@@ -1219,6 +1219,7 @@ private fun protocolTag(type: String): String = when (type) {
     "hysteria" -> "HY"
     "naive" -> "Naive"
     "wireguard" -> "WG"
+    "openvpn-client" -> "OVPN"
     "trusttunnel" -> "TT"
     "chain" -> T("链式")
     else -> protocolName(type)
