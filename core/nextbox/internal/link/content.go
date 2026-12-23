@@ -18,7 +18,7 @@ var supportedOutbounds = map[string]bool{
 	"socks": true, "http": true, "wireguard": true, "ssh": true, "shadowtls": true,
 	"naive": true, "snell": true,
 	"mieru": true, "juicity": true, "trusttunnel": true,
-	"masque-client": true,
+	"masque-client": true, "openvpn-client": true,
 }
 
 // ParseContent parses a subscription body or pasted text. It understands
@@ -592,6 +592,29 @@ func clashProxy(raw map[string]any) (*Node, error) {
 	case "masque":
 		if err := clashMasque(p, ob); err != nil {
 			return nil, err
+		}
+	case "openvpn":
+		// Clash.Meta OpenVPN: ca/cert/key are PEM text; sing-box wants them
+		// under tls as certificate/client_certificate/client_key.
+		ob["type"] = "openvpn-client"
+		if u := p.s("username"); u != "" {
+			ob["username"], ob["password"] = u, p.s("password")
+		}
+		if proto := strings.ToLower(p.s("proto")); proto == "tcp" || proto == "udp" {
+			ob["network"] = proto
+		}
+		tls := map[string]any{}
+		if ca := p.s("ca"); ca != "" {
+			tls["certificate"] = ca
+		}
+		if cert := p.s("cert"); cert != "" {
+			tls["client_certificate"] = cert
+		}
+		if key := p.s("key"); key != "" {
+			tls["client_key"] = key
+		}
+		if len(tls) > 0 {
+			ob["tls"] = tls
 		}
 	default:
 		return nil, fmt.Errorf(i18n.T("不支持的协议 %s"), p.s("type"))
