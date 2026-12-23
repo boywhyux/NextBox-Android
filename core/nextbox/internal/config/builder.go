@@ -989,7 +989,7 @@ const (
 // has its own. A hop that dials through another (detour) ignores it.
 func keepAlive(ob map[string]any) map[string]any {
 	switch ob["type"] {
-	case "wireguard", "selector", "urltest", "block", "dns":
+	case "wireguard", "openvpn-client", "selector", "urltest", "block", "dns":
 		return ob
 	}
 	if _, ok := ob["tcp_keep_alive"]; !ok {
