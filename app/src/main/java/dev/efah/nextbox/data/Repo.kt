@@ -531,7 +531,7 @@ object Repo {
     // ---------------------------------------------------------------- latency
 
     // reached over UDP (no TCP handshake to time), or a chain whose first hop is all a TCP test would reach
-    private val urlOnlyTypes = setOf("hysteria2", "hysteria", "tuic", "wireguard", "chain", "juicity", "masque-client")
+    private val urlOnlyTypes = setOf("hysteria2", "hysteria", "tuic", "wireguard", "chain", "juicity", "masque-client", "openvpn-client")
 
     private fun text(v: kotlinx.serialization.json.JsonElement?): String = (v as? kotlinx.serialization.json.JsonPrimitive)?.content.orEmpty()
 
